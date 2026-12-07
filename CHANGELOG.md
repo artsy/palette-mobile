@@ -1,3 +1,20 @@
+# v26.2.0 (Mon Dec 07 2026)
+
+:tada: This release contains work from a new contributor! :tada:
+
+Thank you, Claude ([@claude](https://github.com/claude)), for all your work!
+
+#### 🚀  Enhancement
+
+- chore: rename .claude-review.yml to .agent-review.yml [#551](https://github.com/artsy/palette-mobile/pull/551) ([@claude](https://github.com/claude) [@MounirDhahri](https://github.com/MounirDhahri))
+
+#### Authors: 2
+
+- Claude ([@claude](https://github.com/claude))
+- Mounir Dhahri ([@MounirDhahri](https://github.com/MounirDhahri))
+
+---
+
 # v26.1.0 (Fri Nov 27 2026)
 
 #### 🚀  Enhancement
