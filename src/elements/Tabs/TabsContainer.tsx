@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { Platform } from "react-native"
 import {
   Tabs as BaseTabs,
@@ -9,6 +9,7 @@ import {
 } from "react-native-collapsible-tab-view"
 import { DEFAULT_ACTIVE_OPACITY } from "../../constants"
 import { useColor } from "../../utils/hooks/useColor"
+import { ScreenDimensionsContext } from "../../utils/hooks/useScreenDimensions"
 import { useSpace } from "../../utils/hooks/useSpace"
 import { Box } from "../Box"
 import { Flex } from "../Flex"
@@ -85,12 +86,15 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
 }) => {
   const space = useSpace()
   const color = useColor()
+  // Without a ScreenDimensionsProvider the container falls back to the width of the window
+  const width = useContext(ScreenDimensionsContext)?.width
   const [focusedTabState, setFocusedTabState] = useState(initialTabName)
 
   const isIOS = Platform.OS === "ios"
 
   return (
     <BaseTabs.Container
+      width={width}
       renderHeader={renderHeader}
       headerContainerStyle={{
         shadowOpacity: 0,
