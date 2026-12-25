@@ -5,6 +5,7 @@ import { FloatingHeader } from "./FloatingHeader"
 import { FullWidthDivider } from "./FullWidthDivider"
 import { FullWidthItem } from "./FullWidthItem"
 import { AnimatedHeader, Header } from "./Header"
+import { SafeAreaSides } from "./SafeAreaSides"
 import { ScreenBase } from "./ScreenBase"
 import { ScreenFlatList } from "./ScreenFlatList"
 import { ScreenScrollContextProvider, useScreenScrollContext } from "./ScreenScrollContext"
@@ -25,6 +26,7 @@ export const Screen = Object.assign(ScreenBase, {
   FullWidthDivider,
   FullWidthItem,
   Header,
+  SafeAreaSides,
   ScreenScrollContextProvider,
   ScrollView: ScreenScrollView,
   StickySubHeader: StickySubHeader,

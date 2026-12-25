@@ -1,6 +1,7 @@
 import { ChevronLeftIcon } from "@artsy/icons/native"
 import { JSX, ReactNode } from "react"
 import Animated, { useAnimatedStyle } from "react-native-reanimated"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { NAVBAR_HEIGHT, ZINDEX } from "./constants"
 import { useTitleStyles } from "./hooks/useTitleStyles"
 import { DEFAULT_HIT_SLOP, DEFAULT_ICON_SIZE } from "../../constants"
@@ -41,17 +42,19 @@ export const Header: React.FC<HeaderProps> = ({
   zIndex = ZINDEX.header,
 }) => {
   const { width } = useScreenDimensions()
+  const { left, right } = useSafeAreaInsets()
   const space = useSpace()
 
   // Assumes small left and right elements, it protects from overflowing
   // but doesn't cover edge cases where right or left are bigger
-  const centerMaxWidth = width - space(4) - DEFAULT_ICON_SIZE * 2
+  const centerMaxWidth = width - left - right - space(4) - DEFAULT_ICON_SIZE * 2
 
   return (
     <Flex
       height={NAVBAR_HEIGHT}
       flexDirection="row"
-      px={2}
+      pl={`${space(2) + left}px`}
+      pr={`${space(2) + right}px`}
       zIndex={zIndex}
       backgroundColor="background"
       alignItems="center"

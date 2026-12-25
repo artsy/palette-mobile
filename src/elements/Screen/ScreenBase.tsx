@@ -1,4 +1,5 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { SafeAreaSides } from "./SafeAreaSides"
 import { ScreenScrollContextProvider } from "./ScreenScrollContext"
 import { Flex, FlexProps } from "../Flex"
 
@@ -13,10 +14,11 @@ export const ScreenBase: React.FC<ScreenBaseProps> = ({
   ...flexProps
 }) => {
   const insets = useSafeAreaInsets()
+  const Container = safeArea ? SafeAreaSides : Flex
 
   return (
     <ScreenScrollContextProvider>
-      <Flex
+      <Container
         flex={1}
         backgroundColor="background"
         mt={safeArea ? (insets.top as FlexProps["mt"]) : 0}
@@ -25,7 +27,13 @@ export const ScreenBase: React.FC<ScreenBaseProps> = ({
         {children}
 
         <SafeAreaCover safeArea />
-      </Flex>
+        {!!safeArea && !!insets.left && (
+          <SafeAreaSideCover left={-insets.left} width={insets.left} />
+        )}
+        {!!safeArea && !!insets.right && (
+          <SafeAreaSideCover right={-insets.right} width={insets.right} />
+        )}
+      </Container>
     </ScreenScrollContextProvider>
   )
 }
@@ -41,6 +49,20 @@ const SafeAreaCover: React.FC<{ safeArea: boolean }> = ({ safeArea }) => {
       top={safeArea ? -insets.top : 0}
       height={insets.top}
       backgroundColor="background"
+    />
+  )
+}
+
+const SafeAreaSideCover: React.FC<FlexProps> = (props) => {
+  const insets = useSafeAreaInsets()
+
+  return (
+    <Flex
+      position="absolute"
+      top={-insets.top}
+      bottom={0}
+      backgroundColor="background"
+      {...props}
     />
   )
 }
