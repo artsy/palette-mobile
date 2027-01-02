@@ -3,7 +3,7 @@
     "name": "Palette Mobile",
     "slug": "palettemobile",
     "owner": "artsy_org",
-    "version": "26.2.0",
+    "version": "26.2.1",
     "runtimeVersion": {
       "policy": "appVersion"
     },
