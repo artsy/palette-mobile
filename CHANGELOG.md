@@ -1,3 +1,24 @@
+# v26.2.1 (Sat Jan 02 2027)
+
+#### 🐛  Bug Fix
+
+- feat: Screen - keep clear of the left and right safe areas [#556](https://github.com/artsy/palette-mobile/pull/556) ([@pvinis](https://github.com/pvinis))
+
+#### 🏠  Internal
+
+- build(deps): bump node-forge from 1.4.3 to 1.4.4 [#552](https://github.com/artsy/palette-mobile/pull/552) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- build(deps): bump terser from 5.44.0 to 5.51.4 [#550](https://github.com/artsy/palette-mobile/pull/550) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- build(deps): bump addressable from 2.9.1 to 2.10.0 [#548](https://github.com/artsy/palette-mobile/pull/548) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- build(deps): bump ws from 7.5.13 to 7.5.14 [#553](https://github.com/artsy/palette-mobile/pull/553) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- build(deps): bump cross-spawn from 6.0.6 to 6.0.10 [#549](https://github.com/artsy/palette-mobile/pull/549) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### Authors: 2
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- Pavlos Vinieratos ([@pvinis](https://github.com/pvinis))
+
+---
+
 # v26.2.0 (Mon Dec 07 2026)
 
 :tada: This release contains work from a new contributor! :tada:
