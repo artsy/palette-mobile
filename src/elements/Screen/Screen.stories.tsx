@@ -1,3 +1,4 @@
+import { SafeAreaInsetsContext } from "react-native-safe-area-context"
 import { Flex } from "../Flex"
 import { Screen } from "../Screen"
 import { Text } from "../Text"
@@ -279,3 +280,22 @@ export const Fullwidth = () => (
     </Screen.Body>
   </Screen>
 )
+
+export const WithSideSafeAreas = () => (
+  <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 30, right: 84 }}>
+    <Screen>
+      <Screen.Header title="Title" rightElements={<Text variant="xs">Right</Text>} />
+      <Screen.Body scroll>
+        <Text>
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+          ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        </Text>
+      </Screen.Body>
+    </Screen>
+  </SafeAreaInsetsContext.Provider>
+)
+
+WithSideSafeAreas.story = {
+  name: "With left and right safe areas",
+}

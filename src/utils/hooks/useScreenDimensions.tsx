@@ -36,7 +36,7 @@ export const ScreenDimensionsProvider = ({ children }: { children: React.ReactNo
   )
 }
 
-const ScreenDimensionsContext = createContext<ScreenDimensions>(null!)
+export const ScreenDimensionsContext = createContext<ScreenDimensions>(null!)
 export function useScreenDimensions() {
   const context = useContext(ScreenDimensionsContext)
   if (!context) {
